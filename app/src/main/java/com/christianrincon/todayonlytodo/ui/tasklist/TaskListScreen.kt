@@ -28,6 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -42,6 +44,7 @@ fun TaskListScreen(
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     var showAddTaskDialog by remember { mutableStateOf(false) }
     var showClearTodayDialog by remember { mutableStateOf(false) }
+    val hapticFeedback = LocalHapticFeedback.current
 
     Scaffold(
         topBar = {
@@ -91,7 +94,10 @@ fun TaskListScreen(
                     TaskItem(
                         task = task,
                         onCheckedChange = { viewModel.toggleComplete(task) },
-                        onDeleteClick = { viewModel.deleteTask(task) }
+                        onDeleteClick = {
+                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.deleteTask(task)
+                        }
                     )
                 }
             }
@@ -121,6 +127,7 @@ fun TaskListScreen(
             confirmButton = {
                 Button(
                     onClick = {
+                        hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
                         viewModel.clearToday()
                         showClearTodayDialog = false
                     }
