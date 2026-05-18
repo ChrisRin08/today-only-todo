@@ -20,4 +20,12 @@ class TaskRepository @Inject constructor(
     suspend fun updateTask(task: TaskEntity) {
         taskDao.updateTask(task)
     }
+
+    suspend fun deleteTask(task: TaskEntity) {
+        taskDao.deleteTask(task)
+    }
+
+    suspend fun deleteTasksByDay(epochDay: Long) {
+        taskDao.deleteTasksByDay(epochDay)
+    }
 }

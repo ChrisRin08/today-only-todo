@@ -4,9 +4,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,9 +22,10 @@ import com.christianrincon.todayonlytodo.data.local.TaskEntity
 fun TaskItem(
     task: TaskEntity,
     onCheckedChange: () -> Unit,
+    onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // This stateless row sends checkbox changes upward instead of editing data directly.
+    // This stateless row sends checkbox and delete events upward instead of editing data directly.
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -53,6 +58,12 @@ fun TaskItem(
                 },
                 style = MaterialTheme.typography.bodyLarge
             )
+            IconButton(onClick = onDeleteClick) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Delete task"
+                )
+            }
         }
     }
 }

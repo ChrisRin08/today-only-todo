@@ -49,4 +49,16 @@ class TaskViewModel @Inject constructor(
             )
         }
     }
+
+    fun deleteTask(task: TaskEntity) {
+        viewModelScope.launch {
+            taskRepository.deleteTask(task)
+        }
+    }
+
+    fun clearToday() {
+        viewModelScope.launch {
+            taskRepository.deleteTasksByDay(todayEpochDay)
+        }
+    }
 }
