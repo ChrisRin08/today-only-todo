@@ -16,7 +16,7 @@ User action -> Compose UI -> TaskViewModel -> TaskRepository -> TaskDao/Room -> 
 
 For testing, I added local ViewModel tests with a fake `ClockProvider`, DAO tests with an in-memory Room database, and instrumented tests that ran on a Pixel_9 AVD. Manual testing also passed.
 
-AI-assisted tools were used during the project for planning, implementation, review, debugging, testing, and documentation. I included a separate `AI_LOG.md` with more detail about how AI was used.
+AI-assisted tools were used during the project for planning, implementation, review, debugging, testing, and documentation. I included a separate `CODEX_TRANSCRIPT.md` with more detail about how AI was used.
 
 ## Key Decisions or Tradeoffs
 
